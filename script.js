@@ -2,6 +2,23 @@ const counters = document.querySelectorAll("[data-counter]");
 const galPriceElement = document.getElementById("gal-price");
 const galPriceMetaElement = document.getElementById("gal-price-meta");
 const verifiedGalaxyCountElement = document.getElementById("verified-galaxy-count");
+const revealGalaxyButton = document.getElementById("reveal-galaxy-button");
+const revealGalaxyImage = document.getElementById("reveal-galaxy-image");
+const revealCaption = document.getElementById("reveal-caption");
+
+const galaxyImages = [
+  { src: "assets/galaxies/Messier81.jpg", label: "Messier 81" },
+  { src: "assets/galaxies/M101.jpg", label: "M101" },
+  { src: "assets/galaxies/NGC7606.jpg", label: "NGC 7606" },
+  { src: "assets/galaxies/NGC1055.jpg", label: "NGC 1055" },
+  { src: "assets/galaxies/ngc4490.jpg", label: "NGC 4490" },
+  { src: "assets/galaxies/arp188.jpg", label: "Arp 188" },
+  { src: "assets/galaxies/ngc5701.jpg", label: "NGC 5701" },
+  { src: "assets/galaxies/ngc5033.jpg", label: "NGC 5033" },
+  { src: "assets/galaxies/arp335.jpg", label: "Arp 335" },
+  { src: "assets/galaxies/ngc3338.jpg", label: "NGC 3338" },
+  { src: "assets/galaxies/m90.jpg", label: "M90" }
+];
 
 const formatNumber = (value) => value.toLocaleString("en-GB");
 const currencyFormatter = new Intl.NumberFormat("en-GB", {
@@ -89,3 +106,16 @@ updateVerifiedGalaxyCount();
 updateGalacticPrice();
 setInterval(updateVerifiedGalaxyCount, 1000);
 setInterval(updateGalacticPrice, 1000);
+
+if (revealGalaxyButton && revealGalaxyImage && revealCaption) {
+  revealGalaxyButton.addEventListener("click", () => {
+    const imageIndex = Math.floor(Math.random() * galaxyImages.length);
+    const selectedGalaxy = galaxyImages[imageIndex];
+
+    revealGalaxyImage.src = selectedGalaxy.src;
+    revealGalaxyImage.alt = `Galaxy allocation preview: ${selectedGalaxy.label}`;
+    revealGalaxyImage.hidden = false;
+    revealGalaxyButton.hidden = true;
+    revealCaption.textContent = `Allocation candidate loaded: ${selectedGalaxy.label}. Refresh to mint a fresh reveal candidate.`;
+  });
+}
