@@ -548,14 +548,13 @@ h3 {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
     linear-gradient(135deg, rgba(96, 110, 128, 0.55), rgba(53, 63, 79, 0.75));
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
-.reveal-visual img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.reveal-visual.revealed {
+  background-color: #000;
 }
 
 .reveal-button {
@@ -564,8 +563,7 @@ h3 {
   white-space: nowrap;
 }
 
-.reveal-button[hidden],
-.reveal-visual img[hidden] {
+.reveal-button[hidden] {
   display: none;
 }
 

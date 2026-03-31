@@ -3,7 +3,7 @@ const galPriceElement = document.getElementById("gal-price");
 const galPriceMetaElement = document.getElementById("gal-price-meta");
 const verifiedGalaxyCountElement = document.getElementById("verified-galaxy-count");
 const revealGalaxyButton = document.getElementById("reveal-galaxy-button");
-const revealGalaxyImage = document.getElementById("reveal-galaxy-image");
+const revealGalaxyStage = document.getElementById("reveal-galaxy-stage");
 const revealCaption = document.getElementById("reveal-caption");
 
 const galaxyImages = [
@@ -107,14 +107,17 @@ updateGalacticPrice();
 setInterval(updateVerifiedGalaxyCount, 1000);
 setInterval(updateGalacticPrice, 1000);
 
-if (revealGalaxyButton && revealGalaxyImage && revealCaption) {
+if (revealGalaxyButton && revealGalaxyStage && revealCaption) {
   revealGalaxyButton.addEventListener("click", () => {
     const imageIndex = Math.floor(Math.random() * galaxyImages.length);
     const selectedGalaxy = galaxyImages[imageIndex];
 
-    revealGalaxyImage.src = selectedGalaxy.src;
-    revealGalaxyImage.alt = `Galaxy allocation preview: ${selectedGalaxy.label}`;
-    revealGalaxyImage.hidden = false;
+    revealGalaxyStage.style.backgroundImage = `url("${selectedGalaxy.src}")`;
+    revealGalaxyStage.classList.add("revealed");
+    revealGalaxyStage.setAttribute(
+      "aria-label",
+      `Galaxy allocation preview: ${selectedGalaxy.label}`
+    );
     revealGalaxyButton.hidden = true;
     revealCaption.textContent = `Allocation candidate loaded: ${selectedGalaxy.label}. Refresh to mint a fresh reveal candidate.`;
   });
